@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammadali Adhamov — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#05050f;
+  --glass:rgba(255,255,255,0.04);
+  --glass-b:rgba(255,255,255,0.08);
+  --glass-h:rgba(255,255,255,0.07);
+  --c1:#6ee7f7;--c2:#a78bfa;--c3:#f472b6;--c4:#34d399;
+  --text:#e2e8f0;--muted:rgba(226,232,240,0.45);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden;}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* CURSOR */
+.cur{position:fixed;width:10px;height:10px;background:var(--c1);border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:screen;transform:translate(-50%,-50%);}
+.cur-r{position:fixed;width:38px;height:38px;border:1.5px solid rgba(110,231,247,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+
+/* WRAPPER */
+.wrapper{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:48px 24px 40px;}
+
+/* HERO */
+.hero{display:flex;flex-direction:column;justify-content:flex-start;padding-bottom:0;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(12px);padding:5px 14px;border-radius:100px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c1);margin-bottom:16px;opacity:0;animation:fadeUp .6s .2s ease forwards;}
+.hero-eyebrow::before{content:'';width:6px;height:6px;background:var(--c1);border-radius:50%;animation:blink 2s infinite;}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(2rem,5.5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-1.5px;background:linear-gradient(135deg,#fff 0%,var(--c1) 45%,var(--c2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:0;animation:fadeUp .8s .3s ease forwards;}
+.hero-subtitle{font-size:clamp(.9rem,1.8vw,1.1rem);color:var(--muted);font-weight:300;margin-top:10px;letter-spacing:.04em;opacity:0;animation:fadeUp .7s .48s ease forwards;}
+.hero-subtitle b{color:var(--c2);font-weight:500;}
+.hero-divider{width:44px;height:2px;background:linear-gradient(90deg,var(--c1),transparent);margin:14px 0;opacity:0;animation:fadeUp .5s .58s ease forwards;}
+
+.hero-stats{display:flex;gap:24px;margin-bottom:20px;opacity:0;animation:fadeUp .6s .65s ease forwards;flex-wrap:wrap;}
+.stat-item{display:flex;flex-direction:column;}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-label{font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:1px;}
+.stat-sep{width:1px;background:var(--glass-b);align-self:stretch;}
+
+.hero-contact{display:flex;flex-wrap:wrap;gap:8px;opacity:0;animation:fadeUp .7s .75s ease forwards;}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(20px);padding:7px 14px;border-radius:100px;font-size:.81rem;color:var(--muted);text-decoration:none;transition:all .3s;position:relative;overflow:hidden;z-index:2;}
+.chip::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(110,231,247,.07),rgba(167,139,250,.07));opacity:0;transition:opacity .3s;}
+.chip:hover{color:var(--text);border-color:rgba(110,231,247,.3);transform:translateY(-2px);}
+.chip:hover::before{opacity:1;}
+
+/* SECTION */
+section{padding:40px 0 0;}
+.sec-label{font-size:.71rem;letter-spacing:.22em;text-transform:uppercase;color:var(--c1);margin-bottom:12px;display:flex;align-items:center;gap:14px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s;}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(110,231,247,.2),transparent);}
+.sec-label.vis{opacity:1;transform:none;}
+
+/* CARD — compact padding */
+.card{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(24px);border-radius:18px;padding:20px;position:relative;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s,background .4s,border-color .4s,box-shadow .4s;}
+.card::after{content:'';position:absolute;top:-1px;left:16px;right:16px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);}
+.card.vis{opacity:1;transform:none;}
+.card:hover{background:var(--glass-h);border-color:rgba(110,231,247,.18);box-shadow:0 20px 40px rgba(0,0,0,.3),0 0 0 1px rgba(110,231,247,.06);}
+.glow{position:absolute;width:200px;height:200px;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0;transition:opacity .4s;}
+.card:hover .glow{opacity:.13;}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+@media(max-width:620px){.g2,.g3{grid-template-columns:1fr;}}
+
+.micro{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;}
+
+/* EDUCATION */
+.edu-uni{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,var(--text),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px;}
+.edu-date{font-size:.75rem;color:var(--c1);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.edu-field{color:var(--muted);font-size:.9rem;}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:100px;font-size:.73rem;margin-top:10px;letter-spacing:.03em;}
+.pill-c{background:rgba(110,231,247,.1);border:1px solid rgba(110,231,247,.2);color:var(--c1);}
+.pill-v{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);color:var(--c2);}
+
+/* SKILLS */
+.sk-item{margin-bottom:14px;}
+.sk-top{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:6px;}
+.sk-name{color:var(--text);font-weight:500;}
+.sk-pct{color:var(--c1);font-size:.76rem;}
+.sk-track{height:3px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;}
+.sk-bar{height:100%;border-radius:100px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.16,1,.3,1);}
+.sk-bar.go{transform:scaleX(1);}
+.b1{background:linear-gradient(90deg,var(--c1),var(--c2));}
+.b2{background:linear-gradient(90deg,var(--c2),var(--c3));}
+.b3{background:linear-gradient(90deg,var(--c3),var(--c4));}
+.b4{background:linear-gradient(90deg,var(--c4),var(--c1));}
+
+/* TAGS */
+.tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{padding:4px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:100px;font-size:.78rem;color:var(--muted);transition:all .25s;cursor:default;}
+.tag:hover{background:rgba(110,231,247,.08);border-color:rgba(110,231,247,.28);color:var(--c1);transform:translateY(-2px);}
+
+/* CAPABILITY CARDS */
+.cap-item{display:flex;align-items:flex-start;gap:11px;background:rgba(255,255,255,.03);border:1px solid var(--glass-b);border-radius:13px;padding:12px 14px;transition:all .28s;}
+.cap-item:hover{background:rgba(52,211,153,.06);border-color:rgba(52,211,153,.2);transform:translateX(3px);}
+.cap-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.cap-body .cap-title{font-weight:600;font-size:.85rem;color:var(--text);margin-bottom:2px;}
+.cap-body .cap-desc{font-size:.74rem;color:var(--muted);line-height:1.45;}
+
+/* EXTRA CAP SECTION separators */
+.cap-section{margin-bottom:16px;}
+.cap-section-title{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.cap-section-title::after{content:'';flex:1;height:1px;background:var(--glass-b);}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:22px;}
+.timeline::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--c1),var(--c2),transparent);}
+.tl-item{position:relative;padding-bottom:24px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{position:absolute;left:-26px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--c1);box-shadow:0 0 10px rgba(110,231,247,.5);}
+.tl-item:nth-child(2) .tl-dot{background:var(--c2);box-shadow:0 0 10px rgba(167,139,250,.5);}
+.tl-item:nth-child(3) .tl-dot{background:var(--c3);box-shadow:0 0 10px rgba(244,114,182,.5);}
+.tl-date{font-size:.71rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c1);margin-bottom:3px;}
+.tl-item:nth-child(2) .tl-date{color:var(--c2);}
+.tl-item:nth-child(3) .tl-date{color:var(--c3);}
+.tl-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:4px;}
+.tl-desc{font-size:.83rem;color:var(--muted);line-height:1.55;}
+
+/* LANG */
+.lang-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--glass-b);}
+.lang-row:last-child{border:none;}
+.lang-n{font-weight:500;font-size:.9rem;}
+.lang-lvl{font-size:.73rem;color:var(--c1);background:rgba(110,231,247,.08);border:1px solid rgba(110,231,247,.15);padding:2px 9px;border-radius:100px;}
+
+/* SOFT */
+.soft-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.soft-i{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid var(--glass-b);border-radius:10px;padding:9px 12px;font-size:.81rem;color:var(--muted);transition:all .25s;}
+.soft-i:hover{background:rgba(167,139,250,.07);border-color:rgba(167,139,250,.22);color:var(--text);transform:translateX(3px);}
+@media(max-width:380px){.soft-g{grid-template-columns:1fr;}}
+
+/* GOAL */
+.goal-big{font-family:'Syne',sans-serif;font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:700;line-height:1.4;margin-bottom:12px;}
+.goal-big .hi{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.goal-sub{font-size:.92rem;color:var(--muted);line-height:1.75;font-weight:300;}
+.goal-sub strong{color:var(--text);font-weight:600;}
+.goal-sub em{font-style:normal;color:var(--c2);border-bottom:1px solid rgba(167,139,250,.3);}
+
+.cta-wrap{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;position:relative;z-index:10;}
+.btn-pri{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:100px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#05050f;font-weight:700;font-size:.85rem;text-decoration:none;transition:all .3s;box-shadow:0 0 22px rgba(110,231,247,.22);position:relative;z-index:10;}
+.btn-pri:hover{box-shadow:0 0 36px rgba(110,231,247,.4);transform:translateY(-2px);}
+.btn-sec{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:100px;border:1px solid var(--glass-b);background:var(--glass);color:var(--muted);font-size:.85rem;text-decoration:none;transition:all .3s;backdrop-filter:blur(12px);position:relative;z-index:10;}
+.btn-sec:hover{color:var(--text);border-color:rgba(110,231,247,.3);transform:translateY(-2px);}
+
+/* FOOTER */
+footer{margin-top:32px;padding:20px 0;border-top:1px solid var(--glass-b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s;}
+footer.vis{opacity:1;transform:none;}
+.ft-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;background:linear-gradient(90deg,var(--text),var(--muted));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ft-links{display:flex;gap:12px;}
+.ft-link{font-size:.73rem;color:var(--muted);text-decoration:none;transition:color .2s;position:relative;z-index:10;}
+.ft-link:hover{color:var(--c1);}
+.ft-copy{font-size:.68rem;color:var(--muted);}
+
+/* STAGGER */
+.s1{transition-delay:.04s;}.s2{transition-delay:.1s;}.s3{transition-delay:.16s;}.s4{transition-delay:.22s;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.6);}}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero" id="about">
+    <div class="hero-eyebrow">Frontend Developer · Toshkent</div>
+    <h1 class="hero-name">Muhammadali Adhamov</h1>
+    <p class="hero-subtitle">PDP University · <b>Software Engineering</b> · 3-kurs</p>
+    <div class="hero-divider"></div>
+
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num" data-count="3">0</span><span class="stat-label">Yil o'rganish</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><span class="stat-num" data-count="8">0</span><span class="stat-label">Texnologiya</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><span class="stat-num" data-count="10">0</span><span class="stat-label">Loyihalar</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><span class="stat-num" data-count="100">0</span><span class="stat-label">Dedication</span></div>
+    </div>
+
+    <div class="hero-contact">
+      <a href="tel:+998943353531" class="chip">📞 +998 94 335 35 31</a>
+      <a href="mailto:muhammadaliadhamov92@gmail.com" class="chip">✉️ muhammadaliadhamov92@gmail.com</a>
+      <a href="https://github.com/amuhammadali" target="_blank" class="chip">💻 GitHub</a>
+      <a href="https://www.linkedin.com/in/muhammadali-adhamov" target="_blank" class="chip">🔗 LinkedIn</a>
+      <span class="chip">📍 Toshkent</span>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <div class="sec-label reveal">Ta'lim</div>
+    <div class="card reveal s1">
+      <div class="glow" style="background:var(--c1);top:-60px;right:-60px;"></div>
+      <div class="g2" style="align-items:center;gap:16px;">
+        <div>
+          <div class="edu-uni">PDP University</div>
+          <div class="edu-date">📅 2023 — Hozirgi kun</div>
+          <div class="edu-field">Software Engineering — Frontend yo'nalishi</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <span class="pill pill-c">🎓 3-kurs talabasi</span>
+            <span class="pill pill-v">Faol o'quvchi</span>
+          </div>
+        </div>
+        <div style="text-align:center;border-left:1px solid var(--glass-b);padding-left:16px;">
+          <div style="font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;">4.0+</div>
+          <div style="font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px;">Ball ko'rsatgich</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-label reveal">Texnik ko'nikmalar</div>
+    <div class="g2" style="margin-bottom:10px;">
+      <div class="card reveal s1">
+        <div class="glow" style="background:var(--c1);bottom:-40px;left:-40px;"></div>
+        <div class="micro" style="color:var(--c1);">⚡ Frontend</div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">HTML5</span><span class="sk-pct">90%</span></div><div class="sk-track"><div class="sk-bar b1" style="width:90%"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">CSS3</span><span class="sk-pct">85%</span></div><div class="sk-track"><div class="sk-bar b2" style="width:85%"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">JavaScript ES6+</span><span class="sk-pct">75%</span></div><div class="sk-track"><div class="sk-bar b3" style="width:75%"></div></div></div>
+        <div class="sk-item" style="margin-bottom:0"><div class="sk-top"><span class="sk-name">React.js</span><span class="sk-pct">70%</span></div><div class="sk-track"><div class="sk-bar b4" style="width:70%"></div></div></div>
+      </div>
+      <div class="card reveal s2">
+        <div class="glow" style="background:var(--c2);top:-40px;right:-40px;"></div>
+        <div class="micro" style="color:var(--c2);">🛠️ Backend & DB</div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Node.js</span><span class="sk-pct">60%</span></div><div class="sk-track"><div class="sk-bar b2" style="width:60%"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Express.js</span><span class="sk-pct">55%</span></div><div class="sk-track"><div class="sk-bar b3" style="width:55%"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">MySQL</span><span class="sk-pct">65%</span></div><div class="sk-track"><div class="sk-bar b4" style="width:65%"></div></div></div>
+        <div class="sk-item" style="margin-bottom:0"><div class="sk-top"><span class="sk-name">PostgreSQL</span><span class="sk-pct">60%</span></div><div class="sk-track"><div class="sk-bar b1" style="width:60%"></div></div></div>
+      </div>
+    </div>
+    <div class="card reveal s3">
+      <div class="micro" style="color:var(--c3);">🔧 Barcha texnologiyalar</div>
+      <div class="tags">
+        <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span>
+        <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Git</span>
+        <span class="tag">GitHub</span><span class="tag">REST API</span><span class="tag">Tailwind CSS</span>
+        <span class="tag">Figma</span><span class="tag">VS Code</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QO'SHIMCHA QOBILIYATLAR -->
+  <section id="extra-skills">
+    <div class="sec-label reveal">Qo'shimcha qobiliyatlar</div>
+    <div class="card reveal s1">
+      <div class="glow" style="background:var(--c4);bottom:-50px;left:-50px;"></div>
+
+      <!-- ADMIN -->
+      <div class="cap-section">
+        <div class="cap-section-title" style="color:var(--c1);">🛡️ Administratorlik</div>
+        <div class="g2">
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(110,231,247,.1);border:1px solid rgba(110,231,247,.2);">🖥️</div>
+            <div class="cap-body">
+              <div class="cap-title">Server & Hosting</div>
+              <div class="cap-desc">VPS sozlash, domain/DNS boshqaruvi, deployment jarayonlari</div>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(110,231,247,.1);border:1px solid rgba(110,231,247,.2);">🗄️</div>
+            <div class="cap-body">
+              <div class="cap-title">Ma'lumotlar Bazasi</div>
+              <div class="cap-desc">MySQL & PostgreSQL: jadval, query optimallashtirish, backup</div>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(110,231,247,.1);border:1px solid rgba(110,231,247,.2);">🔐</div>
+            <div class="cap-body">
+              <div class="cap-title">Xavfsizlik & Auth</div>
+              <div class="cap-desc">JWT, session, role-based access control (RBAC) sozlash</div>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(110,231,247,.1);border:1px solid rgba(110,231,247,.2);">📊</div>
+            <div class="cap-body">
+              <div class="cap-title">Admin Panel</div>
+              <div class="cap-desc">React bilan to'liq funksional dashboard va admin interfeys</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HR -->
+      <div class="cap-section">
+        <div class="cap-section-title" style="color:var(--c2);">👥 HR (Inson Resurslari)</div>
+        <div class="g2">
+          <div class="cap-item" style="--hover:rgba(167,139,250,.06);">
+            <div class="cap-icon" style="background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);">🔍</div>
+            <div class="cap-body">
+              <div class="cap-title">Xodim Tanlash</div>
+              <div class="cap-desc">CV ko'rib chiqish, intervyu o'tkazish va yangi xodimlarni baholash</div>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);">📋</div>
+            <div class="cap-body">
+              <div class="cap-title">Hujjatlashtirish</div>
+              <div class="cap-desc">Ish shartnomalari, buyruqlar va HR bazasini yuritish</div>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);">🎯</div>
+            <div class="cap-body">
+              <div class="cap-title">Onboarding</div>
+              <div class="cap-desc">Yangi xodimlarni moslashtirish va lavozimga kiritish jarayoni</div>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);">📈</div>
+            <div class="cap-body">
+              <div class="cap-title">Rivojlantirish</div>
+              <div class="cap-desc">Jamoa a'zolarini o'qitish va professional o'sishni qo'llab-quvvatlash</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SMM -->
+      <div class="cap-section" style="margin-bottom:0;">
+        <div class="cap-section-title" style="color:var(--c3);">📱 SMM (Ijtimoiy Media)</div>
+        <div class="g2">
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.2);">✍️</div>
+            <div class="cap-body">
+              <div class="cap-title">Kontent Yaratish</div>
+              <div class="cap-desc">Instagram, Telegram, LinkedIn uchun post, reels va story dizayni</div>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.2);">📅</div>
+            <div class="cap-body">
+              <div class="cap-title">Kontent Rejalashtirish</div>
+              <div class="cap-desc">Oylik content-plan tuzish va kontent kalendarini boshqarish</div>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.2);">📊</div>
+            <div class="cap-body">
+              <div class="cap-title">Analitika</div>
+              <div class="cap-desc">Sahifa statistikasini kuzatish, eng samarali kontentni aniqlash</div>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-icon" style="background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.2);">🎨</div>
+            <div class="cap-body">
+              <div class="cap-title">Vizual Dizayn</div>
+              <div class="cap-desc">Brand uslubida Canva / Figma orqali grafik materiallar tayyorlash</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="sec-label reveal">Rivojlanish yo'li</div>
+    <div class="card reveal s1">
+      <div class="glow" style="background:var(--c2);top:-50px;right:-50px;"></div>
+      <div class="micro" style="color:var(--c2);">📍 Bosib o'tilgan yo'l</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2023 — PDP University</div>
+          <div class="tl-title">Dasturlash dunyosiga qadam</div>
+          <div class="tl-desc">HTML, CSS asoslarini o'rganib birinchi statik sahifalarni yaratdim. Frontend yo'nalishini tanladim.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2024 — JavaScript & React</div>
+          <div class="tl-title">Frontend rivojlanish bosqichi</div>
+          <div class="tl-desc">JavaScript ES6+ va React.js bilan dinamik ilovalar yaratishni boshladim. Node.js va backend asoslarini o'rganish.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2025 — Hozir</div>
+          <div class="tl-title">Full-stack va qo'shimcha ko'nikmalar</div>
+          <div class="tl-desc">PostgreSQL, Express.js bilan ishlash. Admin panel, HR va SMM sohalarda tajriba orttirib bormoqdaman.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOAL -->
+  <section>
+    <div class="sec-label reveal">Maqsad</div>
+    <div class="card reveal s1">
+      <div class="glow" style="background:var(--c3);bottom:-50px;right:-50px;"></div>
+      <div class="goal-big"><span class="hi">Real loyihalar</span> orqali professional darajaga chiqish.</div>
+      <p class="goal-sub">
+        <strong>Amaliy tajriba</strong> va <em>haqiqiy muammolarni hal qilish</em> orqali o'sish strategiyam.
+        Jamoada ishlab, sifatli kod yozib, <strong>foydalanuvchilar uchun ajoyib interfeys</strong> yaratmoqchiman.
+      </p>
+      <div class="cta-wrap">
+        <a href="mailto:muhammadaliadhamov92@gmail.com" class="btn-pri">✉️ Email yuborish</a>
+        <a href="https://github.com/amuhammadali" target="_blank" class="btn-sec">💻 GitHub ko'rish</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-label reveal">Qo'shimcha ma'lumot</div>
+    <div class="g2">
+      <div class="card reveal s1">
+        <div class="micro" style="color:var(--c1);">🗣️ Tillar</div>
+        <div class="lang-row"><span class="lang-n">O'zbek tili</span><span class="lang-lvl">Ona tili</span></div>
+        <div class="lang-row"><span class="lang-n">Ingliz tili</span><span class="lang-lvl">B1 — Intermediate</span></div>
+        <div class="lang-row"><span class="lang-n">Rus tili</span><span class="lang-lvl">A2 — Asosiy</span></div>
+      </div>
+      <div class="card reveal s2">
+        <div class="micro" style="color:var(--c2);">🚀 Soft Skills</div>
+        <div class="soft-g">
+          <div class="soft-i">🤝 Jamoada ishlash</div>
+          <div class="soft-i">🧩 Muammo hal qilish</div>
+          <div class="soft-i">⚡ Tez o'rganish</div>
+          <div class="soft-i">🎯 Maqsadga intilish</div>
+          <div class="soft-i">💡 Kreativ fikrlash</div>
+          <div class="soft-i">📅 Vaqt boshqaruvi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="reveal">
+    <div>
+      <div class="ft-name">Muhammadali Adhamov</div>
+      <div style="font-size:.73rem;color:var(--muted);margin-top:3px;">Frontend Developer · Toshkent</div>
+    </div>
+    <div class="ft-links">
+      <a href="https://github.com/amuhammadali" target="_blank" class="ft-link">GitHub</a>
+      <a href="https://www.linkedin.com/in/muhammadali-adhamov" target="_blank" class="ft-link">LinkedIn</a>
+      <a href="mailto:muhammadaliadhamov92@gmail.com" class="ft-link">Email</a>
+    </div>
+    <div class="ft-copy">© 2025 — Barcha huquqlar himoyalangan</div>
+  </footer>
+
+</div>
+
+<script>
+// CANVAS
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');
+let W,H,mouse={x:-999,y:-999};
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+resize();addEventListener('resize',resize);
+class P{
+  constructor(){this.r();}
+  r(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;this.rad=Math.random()*1.4+.4;this.a=Math.random()*.38+.08;this.col=Math.random()<.33?'110,231,247':Math.random()<.5?'167,139,250':'244,114,182';}
+  tick(){this.x+=this.vx;this.y+=this.vy;const dx=mouse.x-this.x,dy=mouse.y-this.y,d=Math.hypot(dx,dy);if(d<160){this.vx+=dx/d*.016;this.vy+=dy/d*.016;}this.vx*=.992;this.vy*=.992;if(this.x<0||this.x>W||this.y<0||this.y>H)this.r();}
+  draw(){cx.beginPath();cx.arc(this.x,this.y,this.rad,0,Math.PI*2);cx.fillStyle=`rgba(${this.col},${this.a})`;cx.fill();}
+}
+const pts=Array.from({length:130},()=>new P());
+function lines(){for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.hypot(dx,dy);if(d<82){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.strokeStyle=`rgba(110,231,247,${(1-d/82)*.06})`;cx.lineWidth=.5;cx.stroke();}}}
+(function loop(){cx.clearRect(0,0,W,H);pts.forEach(p=>{p.tick();p.draw();});lines();requestAnimationFrame(loop);})();
+addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+
+// CURSOR
+const curEl=document.getElementById('cur'),ringEl=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function ac(){curEl.style.left=mx+'px';curEl.style.top=my+'px';rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ringEl.style.left=rx+'px';ringEl.style.top=ry+'px';requestAnimationFrame(ac);})();
+document.querySelectorAll('a,.card,.tag,.cap-item,.soft-i').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ringEl.style.width='50px';ringEl.style.height='50px';ringEl.style.borderColor='rgba(110,231,247,.75)';});
+  el.addEventListener('mouseleave',()=>{ringEl.style.width='38px';ringEl.style.height='38px';ringEl.style.borderColor='rgba(110,231,247,.35)';});
+});
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('vis');en.target.querySelectorAll('.sk-bar').forEach((b,i)=>setTimeout(()=>b.classList.add('go'),i*130));}});},{threshold:.1});
+document.querySelectorAll('.reveal,.card,.sec-label,footer').forEach(el=>obs.observe(el));
+
+// COUNTER
+function animCount(el,t){let v=0;const s=t/55;const iv=setInterval(()=>{v=Math.min(v+s,t);el.textContent=Math.round(v)+(t===100?'%':'+');if(v>=t)clearInterval(iv);},20);}
+const sObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('[data-count]').forEach(el=>animCount(el,+el.dataset.count));sObs.disconnect();}});},{threshold:.3});
+const hs=document.querySelector('.hero-stats');if(hs)sObs.observe(hs);
+
+// TILT + GLOW FOLLOW
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`translateY(-3px) rotateX(${-y*4}deg) rotateY(${x*4}deg)`;
+    card.style.transition='transform .08s linear';
+    const g=card.querySelector('.glow');
+    if(g){g.style.left=(e.clientX-r.left-100)+'px';g.style.top=(e.clientY-r.top-100)+'px';}
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';card.style.transition='opacity .7s,transform .7s,background .4s,border-color .4s,box-shadow .4s';});
+});
+</script>
+</body>
+</html>
